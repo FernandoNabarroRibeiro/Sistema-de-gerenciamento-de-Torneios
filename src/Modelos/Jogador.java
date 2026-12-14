@@ -8,21 +8,6 @@ public class Jogador {
     private String nickname;
     private int idade;
 
-    public Jogador(String nome, String nickname, int idade) {
-        if (nome == null){
-            throw new IllegalArgumentException("Nome Invalido!");
-        }
-        if (nickname == null){
-            throw new IllegalArgumentException("Nickname Invalido!");
-        }
-        if (idade < 0){
-            throw new IllegalArgumentException("Idade Invalido!");
-        }
-        this.nome = nome;
-        this.nickname = nickname;
-        this.idade = idade;
-    }
-
     public String getNome() {
         return nome;
     }
@@ -34,4 +19,21 @@ public class Jogador {
     public int getIdade() {
         return idade;
     }
+
+    public Jogador(String nome, String nickname, int idade) {
+        if (nome == null) {
+            throw new IllegalArgumentException("Nome Invalido!");
+        }
+        if (nickname == null) {
+            throw new IllegalArgumentException("Nickname Invalido!");
+        }
+        if (idade < 0) {
+            throw new IllegalArgumentException("Idade Invalido!");
+        }
+        this.nome = nome;
+        this.nickname = nickname;
+        this.idade = idade;
+    }
+
+
 }
