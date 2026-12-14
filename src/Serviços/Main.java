@@ -1,24 +1,28 @@
 package Serviços;
 
+import Enumerações.Modalidade;
+import Modelos.Campeonato;
 import Modelos.Equipe;
-import Modelos.Jogador;
 
 public class Main {
     static void main() {
 
-        Jogador jogador = new Jogador("Fernando", "Nando", 17);
-        Jogador jogador2 = new Jogador("Pedro", "Pe20", 20);
+       Equipe equipe = new Equipe("RedWolf");
+       Equipe equipe2 = new Equipe("BlackPanters");
+       Equipe equipe3 = new Equipe("TigerOfDestruction");
 
-        Equipe equipe = new Equipe("Red dragons");
+       Campeonato campeonato = new Campeonato("COPA ARENA", Modalidade.FUTBOL);
+       campeonato.adicionarEquipe(equipe);
+       campeonato.adicionarEquipe(equipe2);
+       campeonato.adicionarEquipe(equipe3);
 
-        equipe.adicionarJogador(jogador);
-        equipe.adicionarJogador(jogador2);
+        System.out.println("=== Campeonato ===");
+        System.out.println("Nome do campeonato: " + campeonato.getNome());
+        System.out.println("Modalidade: " + campeonato.getModalidade());
+        System.out.println("Equipes participantes:");
+       for( Equipe equipes : campeonato.getEquipes()){
+           System.out.println("-" + equipes.getNomeEquipe());
+       }
 
-        System.out.println("=== ARENA ===");
-        System.out.println("Equipe: " + equipe.getNomeEquipe());
-        System.out.println("Jogadores:");
-        for (Jogador jogadores : equipe.getJogadores()) {
-            System.out.println("Jogador: " + jogadores.getNome());
-        }
     }
 }
