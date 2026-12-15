@@ -10,6 +10,7 @@ public class Main {
 
         Equipe equipe = new Equipe("RedWolf");
         Equipe equipe2 = new Equipe("BlackPanters");
+        Equipe equipe3 = new Equipe("Dragons");
 
 
         Partida partida = new Partida(equipe, equipe2);
