@@ -5,6 +5,7 @@ import Modelos.Equipe;
 import Modelos.EstatisticaEquipe;
 import Modelos.Partida;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -25,6 +26,7 @@ public class ClassificacaoService {
             for (EstatisticaEquipe estatistica : estatisticas) {
                 // VERIFICAÇÃO DA CASA
                 if (estatistica.getEquipe() == equipeCasa) {
+                    estatistica.registrarGols(partida.getGolsCasa(), partida.getGolsVisitante());
                     if (partida.getGolsCasa() > partida.getGolsVisitante()) {
                         estatistica.registrarVitoria();
                     } else if (partida.getGolsCasa() < partida.getGolsVisitante()) {
@@ -34,6 +36,7 @@ public class ClassificacaoService {
                     }
                 } //VERIFICAÇÃO DO VISITANTE
                 else if (estatistica.getEquipe() == equipeVisitante) {
+                    estatistica.registrarGols(partida.getGolsVisitante(), partida.getGolsCasa());
                     if (partida.getGolsVisitante() > partida.getGolsCasa()) {
                         estatistica.registrarVitoria();
                     } else if (partida.getGolsVisitante() < partida.getGolsCasa()) {
@@ -42,11 +45,19 @@ public class ClassificacaoService {
                         estatistica.registrarEmpate();
                     }
                 }
-
-
             }
         }
+        ordenarClassificacao(estatisticas);
         return estatisticas;
 
+    }
+
+    public void ordenarClassificacao(List<EstatisticaEquipe> estatisticas) {
+        estatisticas.sort(
+                Comparator
+                .comparing(EstatisticaEquipe::getPontos)
+                .thenComparing(EstatisticaEquipe::getSaldoGols)
+                        .thenComparing(EstatisticaEquipe::getVitorias)
+                .reversed());
     }
 }
