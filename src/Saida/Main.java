@@ -9,10 +9,38 @@ import Serviços.ClassificacaoService;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 
 public class Main {
     static void main() {
+
+        //ASSOCIACAO COM A CLASSE MENU
+        Menu menu = new Menu();
+        int opcao = menu.exibirMenu();
+
+        switch (opcao) {
+            case 1:
+                System.out.println("Cadastar equipe");
+                break;
+            case 2:
+                System.out.println("Cadastar campeonato");
+                break;
+            case 3:
+                System.out.println("Registar partida");
+                break;
+            case 4:
+                System.out.println("Registar resultado");
+                break;
+            case 5:
+                System.out.println("Exibir classificação");
+                break;
+            case 0:
+                System.out.println("Sair");
+                break;
+            default:
+                System.out.println("Opção invalida!");
+        }
 
         // CRIANDO AS EQUIPES
         Equipe equipe = new Equipe("RedWolf");
@@ -56,7 +84,9 @@ public class Main {
             System.out.println(estatistica.getEquipe().getNomeEquipe() + " - " + "Pontos: " + estatistica.getPontos()
                     + " - " + "Saldo: " + estatistica.getSaldoGols() + " - " + " Vitorias: " + estatistica.getVitorias() +
                     " - " + "Empates: " + estatistica.getEmpates() + " - " + "Derrotas: " + estatistica.getDerrotas()
-            + " - " + "Gols Marcados: " + estatistica.getGolsMarcados() + " - " + "Gols Sofridos: " + estatistica.getGolsSofridos());
+                    + " - " + "Gols Marcados: " + estatistica.getGolsMarcados() + " - " + "Gols Sofridos: " + estatistica.getGolsSofridos());
         }
+
+
     }
 }
