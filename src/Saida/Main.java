@@ -16,30 +16,41 @@ public class Main {
     static void main() {
 
         //ASSOCIACAO COM A CLASSE MENU
-        Menu menu = new Menu();
-        int opcao = menu.exibirMenu();
 
-        switch (opcao) {
-            case 1:
-                System.out.println("Cadastar equipe");
-                break;
-            case 2:
-                System.out.println("Cadastar campeonato");
-                break;
-            case 3:
-                System.out.println("Registar partida");
-                break;
-            case 4:
-                System.out.println("Registar resultado");
-                break;
-            case 5:
-                System.out.println("Exibir classificação");
-                break;
-            case 0:
-                System.out.println("Sair");
-                break;
-            default:
-                System.out.println("Opção invalida!");
+        Menu menu = new Menu();
+
+        int opcao = menu.exibirMenu();
+        List<Equipe> equipes = new ArrayList<>();
+        while (opcao != 0) {
+
+            switch (opcao) {
+                case 1:
+                    System.out.println("Cadastar equipe");
+                    Scanner sc = new Scanner(System.in);
+                    System.out.println("Digite o nome da equipe");
+                    String nomeEquipe = sc.nextLine();
+                    Equipe equipe = new Equipe(nomeEquipe);
+                    equipes.add(equipe);
+                    System.out.println("Equipe cadastrada com sucesso!");
+                    break;
+                case 2:
+                    System.out.println("Cadastar campeonato");
+                    break;
+                case 3:
+                    System.out.println("Registar partida");
+                    break;
+                case 4:
+                    System.out.println("Registar resultado");
+                    break;
+                case 5:
+                    System.out.println("Exibir classificação");
+                    break;
+
+                default:
+                    System.out.println("Opção invalida!");
+
+            }
+            opcao = menu.exibirMenu();
         }
 
         // CRIANDO AS EQUIPES

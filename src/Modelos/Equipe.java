@@ -10,7 +10,6 @@ public class Equipe {
     // ARRAY LIST = IMPLEMENTACAO QUE CUMPRE ESTE CONTRATO
 
     private String nomeEquipe;
-
     private List<Jogador> jogadores;
 
     public Equipe(String nomeEquipe) {
