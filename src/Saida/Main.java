@@ -6,6 +6,7 @@ import Enumerações.Modalidade;
 import Modelos.Campeonato;
 import Modelos.Equipe;
 import Serviços.ClassificacaoService;
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -35,24 +36,27 @@ public class Main {
         List<Partida> partidas = new ArrayList<>();
 
         // ADICIONANDO AS PARTIDAS A LISTA
-                partidas.add(partida1);
-                partidas.add(partida2);
-                partidas.add(partida3);
+        partidas.add(partida1);
+        partidas.add(partida2);
+        partidas.add(partida3);
 
-        partida1.registrarResultado(2,1);
-        partida2.registrarResultado(0,3);
-        partida3.registrarResultado(1,1);
+        partida1.registrarResultado(2, 1);
+        partida2.registrarResultado(0, 3);
+        partida3.registrarResultado(1, 1);
 
         // GERACAO DA LISTA DE ESTATISTICAS DAS PARTIDAS CONFORME AS PONTUACOES
 
-    ClassificacaoService classificacaoService = new ClassificacaoService();
-    List<EstatisticaEquipe> classificacao =
-    classificacaoService.gerarEstatisticas(campeonato,partidas);
+        ClassificacaoService classificacaoService = new ClassificacaoService();
+        List<EstatisticaEquipe> classificacao =
+                classificacaoService.gerarEstatisticas(campeonato, partidas);
 
-    // EXIBINDO A CLASSIFICACAO DAS EQUIPES
+        // EXIBINDO A CLASSIFICACAO DAS EQUIPES
 
-    for (EstatisticaEquipe estatistica : classificacao) {
-        System.out.println(estatistica.getEquipe().getNomeEquipe());
-    }
+        for (EstatisticaEquipe estatistica : classificacao) {
+            System.out.println(estatistica.getEquipe().getNomeEquipe() + " - " + "Pontos: " + estatistica.getPontos()
+                    + " - " + "Saldo: " + estatistica.getSaldoGols() + " - " + " Vitorias: " + estatistica.getVitorias() +
+                    " - " + "Empates: " + estatistica.getEmpates() + " - " + "Derrotas: " + estatistica.getDerrotas()
+            + " - " + "Gols Marcados: " + estatistica.getGolsMarcados() + " - " + "Gols Sofridos: " + estatistica.getGolsSofridos());
+        }
     }
 }
