@@ -25,13 +25,17 @@ public class Main {
 
             switch (opcao) {
                 case 1:
-                    System.out.println("Cadastar equipe");
+                    System.out.println("Cadastrar equipe");
                     Scanner sc = new Scanner(System.in);
                     System.out.println("Digite o nome da equipe");
                     String nomeEquipe = sc.nextLine();
                     Equipe equipe = new Equipe(nomeEquipe);
                     equipes.add(equipe);
                     System.out.println("Equipe cadastrada com sucesso!");
+                    for (Equipe e : equipes) {
+                        System.out.println(e.getNomeEquipe());
+                    }
+
                     break;
                 case 2:
                     System.out.println("Cadastar campeonato");
