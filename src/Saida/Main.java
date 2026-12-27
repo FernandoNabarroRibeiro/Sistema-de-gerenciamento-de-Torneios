@@ -21,12 +21,14 @@ public class Main {
 
         int opcao = menu.exibirMenu();
         List<Equipe> equipes = new ArrayList<>();
+        List<Campeonato> campeonatos = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
         while (opcao != 0) {
 
             switch (opcao) {
                 case 1:
                     System.out.println("Cadastrar equipe");
-                    Scanner sc = new Scanner(System.in);
+
                     System.out.println("Digite o nome da equipe");
                     String nomeEquipe = sc.nextLine();
                     Equipe equipe = new Equipe(nomeEquipe);
@@ -38,8 +40,48 @@ public class Main {
 
                     break;
                 case 2:
-                    System.out.println("Cadastar campeonato");
+                    System.out.println("Cadastrar campeonato");
+
+                    if (equipes.isEmpty()) {
+                        System.out.println("Cadastre uma equipe antes de criar um campeonato!");
+                        break;
+                    }
+
+                    System.out.println("Digite o nome do campeonato");
+                    String nomeCampeonato = sc.nextLine();
+
+                    System.out.println("Digite a Modalidade do campeonato");
+                    String modalidadeTexto = sc.nextLine();
+
+                    Modalidade modalidade = Modalidade.valueOf(modalidadeTexto);
+
+                    Campeonato campeonato = new Campeonato(nomeCampeonato, modalidade);
+                    campeonatos.add(campeonato);
+
+                    System.out.println("Escolha uma equipe pelo índice:");
+
+                    int continuar = 1;
+
+                    while (continuar == 1) {
+
+                        for (int i = 0; i < equipes.size(); i++) {
+                            System.out.println(i + " - " + equipes.get(i).getNomeEquipe());
+                        }
+
+                        int indice = sc.nextInt();
+
+                        if (indice < 0 || indice >= equipes.size()) {
+                            System.out.println("Índice inválido! Tente novamente.");
+                        } else {
+                            campeonato.adicionarEquipe(equipes.get(indice));
+                            System.out.println("Equipe adicionada ao campeonato!");
+                        }
+
+                        System.out.println("Deseja adicionar outra equipe? (1 - Sim / 0 - Não)");
+                        continuar = sc.nextInt();
+                    }
                     break;
+                    
                 case 3:
                     System.out.println("Registar partida");
                     break;
