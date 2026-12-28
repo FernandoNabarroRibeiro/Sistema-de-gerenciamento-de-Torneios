@@ -81,10 +81,62 @@ public class Main {
                         continuar = sc.nextInt();
                     }
                     break;
-                    
+
                 case 3:
-                    System.out.println("Registar partida");
+                    System.out.println("Registrar partida");
+
+                    if (campeonatos.isEmpty()) {
+                        System.out.println("Cadastre um campeonato antes!");
+                        break;
+                    }
+
+                    // Exibir campeonatos disponíveis
+                    for (int i = 0; i < campeonatos.size(); i++) {
+                        System.out.println(i + " - " + campeonatos.get(i).getNome());
+                    }
+
+                    System.out.println("Escolha o índice do campeonato:");
+                    int indice = sc.nextInt();
+
+                    if (indice < 0 || indice >= campeonatos.size()) {
+                        System.out.println("Índice inválido! Tente novamente.");
+                    } else {
+                        Campeonato campeonatoSelecionado = campeonatos.get(indice);
+
+                        // Exibir equipes do campeonato
+                        for (int i = 0; i < campeonatoSelecionado.getEquipes().size(); i++) {
+                            System.out.println(i + " - " +
+                                    campeonatoSelecionado.getEquipes().get(i).getNomeEquipe());
+                        }
+
+                        // Escolher equipe da casa
+                        System.out.println("Escolha o índice da equipe da casa:");
+                        int indiceCasa = sc.nextInt();
+
+                        if (indiceCasa < 0 || indiceCasa >= campeonatoSelecionado.getEquipes().size()) {
+                            System.out.println("Índice inválido!");
+                        } else {
+                            Equipe equipeCasa = campeonatoSelecionado.getEquipes().get(indiceCasa);
+
+                            // Escolher equipe visitante
+                            System.out.println("Escolha o índice da equipe visitante:");
+                            int indiceVisitante = sc.nextInt();
+
+                            if (indiceVisitante < 0 || indiceVisitante >= campeonatoSelecionado.getEquipes().size()) {
+                                System.out.println("Índice inválido!");
+                            } else {
+                                Equipe equipeVisitante = campeonatoSelecionado.getEquipes().get(indiceVisitante);
+
+                                if (equipeVisitante == equipeCasa) {
+                                    System.out.println("Uma equipe não pode jogar contra ela mesma!");
+                                } else {
+                                    System.out.println("Equipes selecionadas corretamente!");
+                                }
+                            }
+                        }
+                    }
                     break;
+
                 case 4:
                     System.out.println("Registar resultado");
                     break;
