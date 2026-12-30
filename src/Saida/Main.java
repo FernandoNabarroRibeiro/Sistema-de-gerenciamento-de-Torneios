@@ -22,6 +22,7 @@ public class Main {
         int opcao = menu.exibirMenu();
         List<Equipe> equipes = new ArrayList<>();
         List<Campeonato> campeonatos = new ArrayList<>();
+        List<Partida> partidas = new ArrayList<>();
         Scanner sc = new Scanner(System.in);
         while (opcao != 0) {
 
@@ -130,6 +131,8 @@ public class Main {
                                 if (equipeVisitante == equipeCasa) {
                                     System.out.println("Uma equipe não pode jogar contra ela mesma!");
                                 } else {
+                                    Partida partida = new Partida(equipeCasa, equipeVisitante);
+                                    partidas.add(partida);
                                     System.out.println("Equipes selecionadas corretamente!");
                                 }
                             }
@@ -139,6 +142,26 @@ public class Main {
 
                 case 4:
                     System.out.println("Registar resultado");
+                    if (partidas.isEmpty()) {
+                        System.out.println("Nenhuma partida registada!");
+                    } else {
+                        for (int i = 0; i < partidas.size(); i++) {
+                            System.out.println(i + " - " + partidas.get(i).getEquipeCasa().getNomeEquipe() + " - " + partidas.get(i).getEquipeVisitante().getNomeEquipe());
+                        }
+                        System.out.println("Qual partida deseja selecionar?");
+                        System.out.println("Coloque o indice:");
+                        int indicePartida = sc.nextInt();
+                        if (indicePartida < 0 || indicePartida >= partidas.size()) {
+                            System.out.println("Indice invalido!");
+                        } else {
+                            Partida partidaSelecionada = partidas.get(indicePartida);
+                            System.out.println("Quantos gols a Equipe da casa fez?");
+                            int golsCasa = sc.nextInt();
+                            System.out.println("Quantos gols a Equipe visitante fez?");
+                            int golsVisitante = sc.nextInt();
+                            partidaSelecionada.registrarResultado(golsCasa, golsVisitante);
+                        }
+                    }
                     break;
                 case 5:
                     System.out.println("Exibir classificação");
@@ -150,52 +173,6 @@ public class Main {
             }
             opcao = menu.exibirMenu();
         }
-
-        // CRIANDO AS EQUIPES
-        Equipe equipe = new Equipe("RedWolf");
-        Equipe equipe2 = new Equipe("BlackPanters");
-        Equipe equipe3 = new Equipe("Draqons");
-
-        // CRIANDO O CAMPEONATO
-        Campeonato campeonato = new Campeonato("Arena Champion", Modalidade.FUTBOL);
-
-        // ADICIONANDO AS EQUIPES NO CAMPEONATO
-        campeonato.adicionarEquipe(equipe);
-        campeonato.adicionarEquipe(equipe2);
-        campeonato.adicionarEquipe(equipe3);
-
-        //CRIANDO PARTIDAS DO CAMPEONATO
-        Partida partida1 = new Partida(equipe, equipe2);
-        Partida partida2 = new Partida(equipe3, equipe);
-        Partida partida3 = new Partida(equipe2, equipe3);
-
-        // CRIANDO LISTA DAS PARTIDAS
-        List<Partida> partidas = new ArrayList<>();
-
-        // ADICIONANDO AS PARTIDAS A LISTA
-        partidas.add(partida1);
-        partidas.add(partida2);
-        partidas.add(partida3);
-
-        partida1.registrarResultado(2, 1);
-        partida2.registrarResultado(0, 3);
-        partida3.registrarResultado(1, 1);
-
-        // GERACAO DA LISTA DE ESTATISTICAS DAS PARTIDAS CONFORME AS PONTUACOES
-
-        ClassificacaoService classificacaoService = new ClassificacaoService();
-        List<EstatisticaEquipe> classificacao =
-                classificacaoService.gerarEstatisticas(campeonato, partidas);
-
-        // EXIBINDO A CLASSIFICACAO DAS EQUIPES
-
-        for (EstatisticaEquipe estatistica : classificacao) {
-            System.out.println(estatistica.getEquipe().getNomeEquipe() + " - " + "Pontos: " + estatistica.getPontos()
-                    + " - " + "Saldo: " + estatistica.getSaldoGols() + " - " + " Vitorias: " + estatistica.getVitorias() +
-                    " - " + "Empates: " + estatistica.getEmpates() + " - " + "Derrotas: " + estatistica.getDerrotas()
-                    + " - " + "Gols Marcados: " + estatistica.getGolsMarcados() + " - " + "Gols Sofridos: " + estatistica.getGolsSofridos());
-        }
-
 
     }
 }
